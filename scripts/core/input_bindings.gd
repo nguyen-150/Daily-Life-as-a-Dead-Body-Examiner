@@ -11,6 +11,7 @@ static func register_all() -> void:
 	_bind_keys(&"move_right", [KEY_D, KEY_RIGHT])
 	_bind_keys(&"interact", [KEY_E])
 	_bind_mouse(&"interact", MOUSE_BUTTON_LEFT)
+	_bind_keys(&"case_file", [KEY_TAB])
 	_bind_keys(&"pause", [KEY_ESCAPE])
 
 
