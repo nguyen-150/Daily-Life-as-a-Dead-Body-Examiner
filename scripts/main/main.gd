@@ -1,7 +1,9 @@
 extends Node3D
-## Milestone 1 entry point: builds the test level, spawns the player, HUD and pause menu.
+## Entry point: builds the morgue, spawns the player, HUD and pause menu.
 
-var _level: TestEnvironment
+const MORGUE_SCENE := preload("res://scenes/morgue/morgue.tscn")
+
+var _level: MorgueEnvironment
 var _player: PlayerController
 var _hud: InteractionHud
 var _pause_menu: PauseMenu
@@ -11,8 +13,8 @@ func _ready() -> void:
 	GameSettings.load_settings()
 	InputBindings.register_all()
 
-	_level = TestEnvironment.new()
-	_level.name = "TestEnvironment"
+	_level = MORGUE_SCENE.instantiate() as MorgueEnvironment
+	_level.name = "Morgue"
 	add_child(_level)
 
 	_player = PlayerController.new()
